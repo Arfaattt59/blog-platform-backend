@@ -18,7 +18,10 @@ const app = express();
 
 // This allows our server to accept requests from different origins
 app.use(cors({
-  origin: 'https://blog-platform-frontendd.netlify.app' // IMPORTANT: Use your Vercel/Netlify URL
+  origin: [
+    'https://blog-platform-frontendd.netlify.app',      // without trailing slash
+    'https://blog-platform-frontendd.netlify.app/'     // WITH trailing slash
+  ]
 }));
 
 // This allows our server to accept JSON data in the body of requests
