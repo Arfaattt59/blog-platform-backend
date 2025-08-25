@@ -17,7 +17,9 @@ connectDB();
 const app = express();
 
 // This allows our server to accept requests from different origins
-app.use(cors());
+app.use(cors({
+  origin: 'https://blog-platform-frontendd.netlify.app' // IMPORTANT: Use your Vercel/Netlify URL
+}));
 
 // This allows our server to accept JSON data in the body of requests
 app.use(express.json()); 
